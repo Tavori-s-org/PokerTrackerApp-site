@@ -6,7 +6,7 @@
 
   <!-- Primary SEO -->
   <title>PokerTrack Pro — Poker Session &amp; Bankroll Tracker for iPhone &amp; Apple Watch</title>
-  <meta name="description" content="PokerTrack Pro is a native iPhone and Apple Watch app for tracking live poker sessions, bankroll, and tournament results. Live timer, rebuys, expenses, hourly rate, win rate, charts, and iCloud sync. No ads. Free to start." />
+  <meta name="description" content="PokerTrack Pro is a native iPhone and Apple Watch app for tracking live poker sessions, bankroll, and tournament results. Live timer, rebuys, expenses, hourly rate, win rate, charts, CSV import and export, and iCloud sync. No ads. Free to start." />
   <meta name="keywords" content="poker tracker, poker session tracker, poker bankroll tracker, poker app iphone, apple watch poker, poker results tracker, tournament tracker, poker hourly rate, poker win rate" />
   <link rel="canonical" href="https://tavori-s-org.github.io/PokerTrackerApp-site/" />
   <meta name="theme-color" content="#1d1d1f" />
@@ -14,7 +14,7 @@
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="PokerTrack Pro — Poker Session &amp; Bankroll Tracker for iPhone" />
-  <meta property="og:description" content="Track every live poker session from your iPhone or Apple Watch. Live timer, rebuys, bankroll, tournament stats, and charts. No ads, free to start." />
+  <meta property="og:description" content="Track every live poker session from your iPhone or Apple Watch. Live timer, rebuys, bankroll, tournament stats, charts, and CSV import. No ads, free to start." />
   <meta property="og:url" content="https://tavori-s-org.github.io/PokerTrackerApp-site/" />
   <meta property="og:image" content="https://tavori-s-org.github.io/PokerTrackerApp-site/og-card.png" />
   <meta property="og:image:width" content="1200" />
@@ -223,9 +223,20 @@
     </div>
   </section>
 
+  <!-- Import & export report (new in 1.8) -->
+  <section class="block">
+    <h2>New: bring your history with you</h2>
+    <p class="sub">Coming from a spreadsheet or another tracker? Import your sessions from a .csv or .md file — columns are matched by name, so other apps' exports work too, not just ours. You see exactly what's in the file before anything is added, and sessions you already have are skipped, so importing twice never doubles your bankroll. Your export is now a full report as well: headline stats, breakdowns by venue, stakes and game, and a table for every month.</p>
+    <div class="shots">
+      <img src="screenshots/import-review.png" alt="Import review screen showing 16 sessions found in a CSV file with a preview of each date, venue, stakes and result before importing" loading="lazy" />
+      <img src="screenshots/import-complete.png" alt="Import complete screen confirming 16 sessions added and the new venue and stakes created" loading="lazy" />
+      <img src="screenshots/export-import.png" alt="Export and import screen with Markdown and CSV format options and an import from file button" loading="lazy" />
+    </div>
+  </section>
+
   <!-- Ask Your Data (new in 1.6) -->
   <section class="block">
-    <h2>New: just ask your data</h2>
+    <h2>Just ask your data</h2>
     <p class="sub">Ask about your poker history in plain English and get an instant answer — every figure computed straight from your own sessions, with a tap-to-verify breakdown. Private and on-device.</p>
     <div class="shots">
       <img src="screenshots/ask-examples.png" alt="Ask Your Data example questions like how much have I made this year and which venue is most profitable" loading="lazy" />
@@ -236,7 +247,7 @@
 
   <!-- Equity Calculator (new in 1.5) -->
   <section class="block">
-    <h2>New: built-in equity calculator</h2>
+    <h2>Built-in equity calculator</h2>
     <p class="sub">Know your odds instantly. Texas Hold'em and 4/5/6-card Pot-Limit Omaha — heads-up, multi-way, or against a hand range.</p>
     <div class="shots">
       <img src="screenshots/equity-headsup.png" alt="Poker equity calculator showing A-A vs K-K win, tie and lose percentages" loading="lazy" />
@@ -275,8 +286,8 @@
         <p>Log food, tips, and transport per session for true net P/L, and add timestamped notes while you play.</p>
       </div>
       <div class="card">
-        <h3>Charts &amp; export</h3>
-        <p>Cumulative profit, per-session, by-venue and by-stakes charts. Export your history to CSV or Markdown.</p>
+        <h3>Charts, import &amp; export</h3>
+        <p>Cumulative profit, per-session, by-venue and by-stakes charts. Import your history from a CSV, and export it as a spreadsheet or a readable Markdown report.</p>
       </div>
       <div class="card">
         <h3>Private iCloud sync</h3>
@@ -314,7 +325,7 @@
           <li>Unlimited session history</li>
           <li>Ask Your Data (AI insights)</li>
           <li>Bankroll &amp; staking tracker</li>
-          <li>CSV / Markdown export</li>
+          <li>CSV / Markdown import &amp; export</li>
           <li>Apple Watch companion</li>
           <li>7-day free trial</li>
         </ul>
@@ -343,7 +354,7 @@
     </details>
     <details>
       <summary>Can I export my session history?</summary>
-      <p>Pro users can export their full history to CSV (numeric columns, ready for Excel or Google Sheets) or Markdown, and share it via the iOS share sheet.</p>
+      <p>Pro users can export their full history to CSV (numeric columns, ready for Excel or Google Sheets) or as a Markdown report with headline stats, venue and stakes breakdowns and a table per month, and share it via the iOS share sheet. Import works the same way in reverse: point the app at a .csv or .md file and it reads it, matching columns by name so exports from other trackers work too.</p>
     </details>
     <details>
       <summary>What devices and iOS version do I need?</summary>
