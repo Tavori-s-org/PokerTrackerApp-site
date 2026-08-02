@@ -1,380 +1,695 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- Primary SEO -->
-  <title>PokerTrack Pro — Poker Session &amp; Bankroll Tracker for iPhone &amp; Apple Watch</title>
-  <meta name="description" content="PokerTrack Pro is a native iPhone and Apple Watch app for tracking live poker sessions, bankroll, and tournament results. Live timer, rebuys, expenses, hourly rate, win rate, charts, CSV import and export, and iCloud sync. No ads. Free to start." />
-  <meta name="keywords" content="poker tracker, poker session tracker, poker bankroll tracker, poker app iphone, apple watch poker, poker results tracker, tournament tracker, poker hourly rate, poker win rate" />
-  <link rel="canonical" href="https://tavori-s-org.github.io/PokerTrackerApp-site/" />
-  <meta name="theme-color" content="#1d1d1f" />
+  <title>PokerTrackPro — Poker Session Tracker for iPhone &amp; Apple Watch</title>
+  <meta name="description" content="Track live poker sessions, bankroll, rebuys, expenses, and results from iPhone and Apple Watch. Import or export CSV history, sync privately with iCloud, and try Pro free for 7 days.">
+  <meta name="keywords" content="poker tracker, poker session tracker, poker bankroll tracker, poker app iphone, apple watch poker, poker results tracker, tournament tracker, poker hourly rate">
+  <link rel="canonical" href="https://tavori-s-org.github.io/PokerTrackerApp-site/">
+  <meta name="theme-color" content="#090d0b">
 
-  <!-- Open Graph -->
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="PokerTrack Pro — Poker Session &amp; Bankroll Tracker for iPhone" />
-  <meta property="og:description" content="Track every live poker session from your iPhone or Apple Watch. Live timer, rebuys, bankroll, tournament stats, charts, and CSV import. No ads, free to start." />
-  <meta property="og:url" content="https://tavori-s-org.github.io/PokerTrackerApp-site/" />
-  <meta property="og:image" content="https://tavori-s-org.github.io/PokerTrackerApp-site/og-card.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PokerTrackPro — Your poker history, without the spreadsheet">
+  <meta property="og:description" content="Track sessions from iPhone and Apple Watch, or import an existing CSV history. Private by design, with a 7-day Pro trial.">
+  <meta property="og:url" content="https://tavori-s-org.github.io/PokerTrackerApp-site/">
+  <meta property="og:image" content="https://tavori-s-org.github.io/PokerTrackerApp-site/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PokerTrackPro for iPhone and Apple Watch">
 
-  <!-- Twitter -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="PokerTrack Pro — Poker Session &amp; Bankroll Tracker" />
-  <meta name="twitter:description" content="Native iPhone + Apple Watch poker tracker. Live timer, bankroll, tournaments, charts, iCloud sync. No ads." />
-  <meta name="twitter:image" content="https://tavori-s-org.github.io/PokerTrackerApp-site/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PokerTrackPro — Poker Session Tracker">
+  <meta name="twitter:description" content="Track live poker sessions from your iPhone or Apple Watch. No ads. Private iCloud sync.">
+  <meta name="twitter:image" content="https://tavori-s-org.github.io/PokerTrackerApp-site/og-card.png">
 
-  <!-- Structured data: helps Google show a rich app result -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "MobileApplication",
-    "name": "PokerTrack Pro",
-    "operatingSystem": "iOS, watchOS",
-    "applicationCategory": "LifestyleApplication",
-    "description": "Native iPhone and Apple Watch app for tracking live poker sessions, bankroll, and tournament results.",
+    "name": "PokerTrackPro",
+    "operatingSystem": "iOS 17 or later, watchOS 10 or later",
+    "applicationCategory": "SportsApplication",
+    "description": "A private iPhone and Apple Watch app for tracking live poker sessions, bankroll, and tournament results, with CSV and Markdown import and export.",
+    "downloadUrl": "https://apps.apple.com/us/app/pokertrackpro/id6763616866",
     "offers": {
       "@type": "Offer",
       "price": "0",
-      "priceCurrency": "USD"
+      "priceCurrency": "USD",
+      "description": "Free download with optional Pro subscription"
     },
     "author": {
-      "@type": "Organization",
-      "name": "River Labs"
+      "@type": "Person",
+      "name": "Omer Tavori"
     }
   }
   </script>
 
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --ink: #f6f8f6;
+      --muted: #a6afa9;
+      --faint: #727b75;
+      --bg: #090d0b;
+      --surface: #111713;
+      --surface-2: #171f1a;
+      --line: rgba(255, 255, 255, 0.10);
+      --green: #5ee798;
+      --green-strong: #2fd678;
+      --green-ink: #062613;
+      --cream: #f1f2e9;
+      --cream-ink: #141915;
+      --max: 1180px;
+      --radius: 28px;
+    }
 
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #f5f5f7;
-      color: #1d1d1f;
-      line-height: 1.6;
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 74% 7%, rgba(64, 224, 133, 0.12), transparent 24rem),
+        var(--bg);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
     }
 
-    a { color: #0071e3; text-decoration: none; }
-    a:hover { text-decoration: underline; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid var(--green); outline-offset: 4px; }
 
-    /* Hero */
-    header {
-      background: #1d1d1f;
-      color: #f5f5f7;
-      padding: 72px 24px 64px;
-      text-align: center;
-    }
-    header img.icon {
-      width: 88px; height: 88px;
-      border-radius: 20px;
-      margin-bottom: 24px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
-    }
-    header h1 {
-      font-size: 2.4rem;
-      font-weight: 700;
-      letter-spacing: -0.5px;
-      max-width: 720px;
-      margin: 0 auto 16px;
-    }
-    header p.tagline {
-      font-size: 1.15rem;
-      color: #a1a1a6;
-      max-width: 600px;
-      margin: 0 auto 32px;
-    }
-    .cta {
-      display: inline-block;
-      background: #0071e3;
-      color: #fff;
-      font-size: 1rem;
-      font-weight: 600;
-      padding: 14px 32px;
-      border-radius: 980px;
-      transition: background 0.2s;
-    }
-    .cta:hover { background: #0077ed; text-decoration: none; }
-    .cta-note { display: block; margin-top: 14px; font-size: 0.85rem; color: #6e6e73; }
-
-    main { max-width: 980px; margin: 0 auto; padding: 0 24px; }
-
-    section.block { margin: 64px 0; }
-    section.block > h2 {
-      font-size: 1.6rem;
-      font-weight: 700;
-      text-align: center;
-      letter-spacing: -0.3px;
-      margin-bottom: 12px;
-    }
-    section.block > p.sub {
-      text-align: center;
-      color: #6e6e73;
-      max-width: 620px;
-      margin: 0 auto 40px;
+    .shell { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
+    .eyebrow {
+      margin: 0 0 16px;
+      color: var(--green);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
     }
 
-    /* Feature grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid transparent;
+      background: rgba(9, 13, 11, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
     }
-    .card {
-      background: #fff;
-      border-radius: 16px;
-      padding: 28px;
-    }
-    .card h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 8px; }
-    .card p { color: #3a3a3c; font-size: 0.95rem; }
-
-    /* Screenshots */
-    .shots {
+    .nav-inner {
+      min-height: 72px;
       display: flex;
-      gap: 16px;
-      overflow-x: auto;
-      padding: 8px 4px 24px;
-      scroll-snap-type: x mandatory;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
     }
-    .shots img {
-      height: 460px;
-      border-radius: 24px;
-      flex: 0 0 auto;
-      scroll-snap-align: center;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.12);
-    }
-
-    /* Pricing */
-    .price-wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
-    .price {
-      background: #fff;
-      border-radius: 16px;
-      padding: 32px;
-    }
-    .price.pro { border: 2px solid #0071e3; }
-    .price h3 { font-size: 1.2rem; margin-bottom: 4px; }
-    .price .amount { font-size: 1.8rem; font-weight: 700; margin-bottom: 16px; }
-    .price ul { list-style: none; }
-    .price li { color: #3a3a3c; font-size: 0.95rem; padding: 6px 0 6px 26px; position: relative; }
-    .price li::before { content: "✓"; color: #34c759; position: absolute; left: 0; font-weight: 700; }
-
-    /* FAQ */
-    details {
-      background: #fff;
-      border-radius: 16px;
-      padding: 20px 24px;
-      margin-bottom: 14px;
-    }
-    details summary {
-      font-weight: 600;
-      cursor: pointer;
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
       font-size: 1rem;
+      font-weight: 780;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+    .brand img { width: 38px; height: 38px; border-radius: 10px; box-shadow: 0 7px 20px rgba(0,0,0,.35); }
+    .nav-links { display: flex; align-items: center; gap: 26px; }
+    .nav-links > a:not(.button) { color: var(--muted); font-size: 0.9rem; font-weight: 650; text-decoration: none; }
+    .nav-links > a:not(.button):hover { color: var(--ink); }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+      padding: 0 24px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      background: var(--green);
+      color: var(--green-ink);
+      font-size: 0.94rem;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 10px 32px rgba(52, 215, 121, 0.18);
+      transition: transform .2s ease, background .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); background: #75eea8; }
+    .button.small { min-height: 42px; padding: 0 18px; font-size: .86rem; }
+    .button.secondary { background: transparent; color: var(--ink); border-color: var(--line); box-shadow: none; }
+    .button.secondary:hover { background: rgba(255,255,255,.05); }
+
+    .hero {
+      min-height: calc(100svh - 72px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(380px, .98fr);
+      align-items: center;
+      gap: clamp(44px, 7vw, 96px);
+      padding-block: clamp(64px, 9vw, 124px);
+    }
+    .hero h1 {
+      max-width: 710px;
+      margin: 0;
+      font-size: clamp(3.2rem, 6.4vw, 6.2rem);
+      line-height: .96;
+      letter-spacing: -0.065em;
+      font-weight: 790;
+    }
+    .hero h1 span { color: var(--green); }
+    .hero-copy > p:not(.eyebrow) {
+      max-width: 620px;
+      margin: 28px 0 0;
+      color: var(--muted);
+      font-size: clamp(1.06rem, 1.7vw, 1.25rem);
+    }
+    .hero-actions { display: flex; align-items: center; gap: 12px; margin-top: 34px; }
+    .price-note { margin-top: 15px !important; color: var(--faint) !important; font-size: .82rem !important; }
+    .trust-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 34px 0 0;
+      padding: 0;
       list-style: none;
     }
-    details summary::-webkit-details-marker { display: none; }
-    details summary::after { content: "+"; float: right; color: #6e6e73; font-weight: 400; }
-    details[open] summary::after { content: "–"; }
-    details p { color: #3a3a3c; font-size: 0.95rem; margin-top: 12px; }
-
-    footer {
-      text-align: center;
-      padding: 48px 24px;
-      color: #6e6e73;
-      font-size: 0.85rem;
+    .trust-list li {
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: #cbd1cd;
+      font-size: .78rem;
+      font-weight: 650;
     }
-    footer a { color: #6e6e73; }
 
-    @media (max-width: 600px) {
-      header h1 { font-size: 1.8rem; }
-      .shots img { height: 380px; }
+    .hero-visual {
+      position: relative;
+      min-height: 650px;
+      display: grid;
+      place-items: center;
+    }
+    .hero-visual::before {
+      content: "";
+      position: absolute;
+      width: 92%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(94,231,152,.20), rgba(94,231,152,.02) 55%, transparent 70%);
+      filter: blur(12px);
+    }
+    .phone {
+      position: absolute;
+      width: min(285px, 58%);
+      padding: 9px;
+      border: 1px solid rgba(255,255,255,.17);
+      border-radius: 43px;
+      background: #080a09;
+      box-shadow: 0 40px 80px rgba(0,0,0,.50);
+      overflow: hidden;
+    }
+    .phone img { width: 100%; border-radius: 34px; }
+    .phone.primary { z-index: 2; right: 7%; top: 2%; transform: rotate(4deg); }
+    .phone.secondary { z-index: 1; left: 5%; bottom: 1%; transform: rotate(-6deg); opacity: .9; }
+    .watch-chip {
+      position: absolute;
+      z-index: 3;
+      left: 4%;
+      top: 14%;
+      width: 176px;
+      padding: 18px;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 24px;
+      background: rgba(21, 28, 23, .92);
+      box-shadow: 0 24px 50px rgba(0,0,0,.32);
+      backdrop-filter: blur(12px);
+    }
+    .watch-chip strong, .watch-chip span { display: block; }
+    .watch-chip strong { margin-bottom: 5px; font-size: .94rem; }
+    .watch-chip span { color: var(--muted); font-size: .78rem; }
+
+    .proof-strip {
+      border-block: 1px solid var(--line);
+      background: rgba(255,255,255,.018);
+    }
+    .proof-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .proof-item { padding: 30px 24px; border-right: 1px solid var(--line); }
+    .proof-item:first-child { padding-left: 0; }
+    .proof-item:last-child { border-right: 0; }
+    .proof-item strong { display: block; font-size: 1.05rem; letter-spacing: -.02em; }
+    .proof-item span { display: block; margin-top: 5px; color: var(--faint); font-size: .78rem; }
+
+    section { padding-block: clamp(88px, 11vw, 150px); }
+    .section-head { max-width: 760px; margin-bottom: 52px; }
+    .section-head.center { margin-inline: auto; text-align: center; }
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(2.35rem, 5vw, 4.5rem);
+      line-height: 1.02;
+      letter-spacing: -.055em;
+    }
+    .section-head > p:not(.eyebrow) { margin: 20px 0 0; color: var(--muted); font-size: 1.06rem; }
+
+    .benefit-grid { display: grid; grid-template-columns: 1.2fr .9fr .9fr; gap: 18px; }
+    .benefit {
+      min-height: 310px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 32px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, rgba(255,255,255,.06), rgba(255,255,255,.018));
+    }
+    .benefit:first-child { background: var(--cream); color: var(--cream-ink); }
+    .benefit .number { margin-bottom: auto; color: var(--green-strong); font-weight: 850; font-size: .85rem; }
+    .benefit:first-child .number { color: #168449; }
+    .benefit h3 { margin: 0; font-size: 1.45rem; line-height: 1.12; letter-spacing: -.035em; }
+    .benefit p { margin: 14px 0 0; color: var(--muted); font-size: .91rem; }
+    .benefit:first-child p { color: #59605b; }
+
+    .journey { display: grid; gap: 22px; }
+    .journey-row {
+      min-height: 570px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: clamp(40px, 8vw, 110px);
+      padding: clamp(34px, 6vw, 72px);
+      border-radius: 36px;
+      background: var(--surface);
+      overflow: hidden;
+    }
+    .journey-row:nth-child(even) .journey-copy { order: 2; }
+    .journey-row:nth-child(even) .screen-stage { order: 1; }
+    .journey-step { color: var(--green); font-size: .76rem; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; }
+    .journey-copy h3 { margin: 14px 0 0; font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.03; letter-spacing: -.05em; }
+    .journey-copy p { margin: 18px 0 0; color: var(--muted); }
+    .screen-stage { min-height: 440px; display: grid; place-items: center; align-self: stretch; }
+    .screen-stage img {
+      width: min(270px, 75%);
+      max-height: 510px;
+      object-fit: cover;
+      object-position: top;
+      border: 8px solid #050706;
+      border-radius: 38px;
+      box-shadow: 0 28px 65px rgba(0,0,0,.45);
+    }
+
+    .insights {
+      background: var(--cream);
+      color: var(--cream-ink);
+    }
+    .insights .eyebrow { color: #187a47; }
+    .insights .section-head > p:not(.eyebrow) { color: #59605b; }
+    .insight-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 22px; }
+    .insight-copy { display: grid; gap: 14px; }
+    .insight-card { padding: 26px; border: 1px solid rgba(20,25,21,.11); border-radius: 22px; background: rgba(255,255,255,.42); }
+    .insight-card h3 { margin: 0; font-size: 1.15rem; letter-spacing: -.02em; }
+    .insight-card p { margin: 9px 0 0; color: #626964; font-size: .9rem; }
+    .insight-visual {
+      min-height: 600px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 44px 24px;
+      border-radius: 32px;
+      background: #172019;
+      overflow: hidden;
+    }
+    .insight-visual img { width: min(250px, 46%); border: 7px solid #080b09; border-radius: 34px; box-shadow: 0 28px 60px rgba(0,0,0,.4); }
+    .insight-visual img:last-child { transform: translateY(38px); }
+
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .feature-card { min-height: 210px; padding: 28px; border: 1px solid var(--line); border-radius: 24px; background: var(--surface); }
+    .feature-card .glyph { display: grid; place-items: center; width: 38px; height: 38px; margin-bottom: 42px; border-radius: 12px; background: rgba(94,231,152,.12); color: var(--green); font-weight: 850; }
+    .feature-card h3 { margin: 0; font-size: 1.08rem; }
+    .feature-card p { margin: 10px 0 0; color: var(--muted); font-size: .88rem; }
+
+    .pricing-wrap { padding-block: clamp(90px, 11vw, 145px); }
+    .pricing-card {
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      gap: 60px;
+      align-items: center;
+      padding: clamp(36px, 7vw, 80px);
+      border: 1px solid rgba(94,231,152,.30);
+      border-radius: 38px;
+      background: radial-gradient(circle at 90% 15%, rgba(94,231,152,.14), transparent 35%), var(--surface);
+    }
+    .pricing-card h2 { margin: 0; font-size: clamp(2.4rem, 5vw, 4.5rem); line-height: 1; letter-spacing: -.055em; }
+    .pricing-card .lead { margin: 20px 0 0; max-width: 590px; color: var(--muted); }
+    .price-box { padding: 30px; border: 1px solid var(--line); border-radius: 26px; background: rgba(0,0,0,.18); }
+    .price-box .trial { color: var(--green); font-size: .78rem; font-weight: 850; letter-spacing: .11em; text-transform: uppercase; }
+    .price-box .amount { margin: 6px 0 0; font-size: 4rem; line-height: 1; font-weight: 800; letter-spacing: -.06em; }
+    .price-box .amount span { color: var(--muted); font-size: .9rem; font-weight: 600; letter-spacing: 0; }
+    .price-box p { margin: 12px 0 22px; color: var(--muted); font-size: .84rem; }
+    .price-box .button { width: 100%; }
+    .price-footnote { margin: 13px 0 0 !important; color: var(--faint) !important; font-size: .73rem !important; text-align: center; }
+
+    .faq-list { max-width: 850px; margin: 0 auto; }
+    details { border-top: 1px solid var(--line); }
+    details:last-child { border-bottom: 1px solid var(--line); }
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 25px 2px;
+      cursor: pointer;
+      list-style: none;
+      font-weight: 720;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--green); font-size: 1.35rem; font-weight: 400; }
+    details[open] summary::after { content: "−"; }
+    details p { max-width: 720px; margin: -5px 0 25px; color: var(--muted); font-size: .94rem; }
+
+    .final-cta { padding-top: 0; }
+    .final-panel {
+      padding: clamp(52px, 9vw, 100px) 24px;
+      border-radius: 38px;
+      background: var(--green);
+      color: var(--green-ink);
+      text-align: center;
+    }
+    .final-panel h2 { max-width: 760px; margin: 0 auto; font-size: clamp(2.5rem, 6vw, 5.2rem); line-height: .98; letter-spacing: -.06em; }
+    .final-panel p { margin: 20px auto 30px; max-width: 560px; color: #205233; }
+    .final-panel .button { background: #08140d; color: #fff; box-shadow: none; }
+    .final-panel .button:hover { background: #14281b; }
+
+    footer { padding: 26px 0 46px; color: var(--faint); font-size: .78rem; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
+    .footer-links a { color: var(--muted); text-decoration: none; }
+    .footer-links a:hover { color: var(--ink); }
+
+    @media (max-width: 900px) {
+      .nav-links > a:not(.button) { display: none; }
+      .hero { grid-template-columns: 1fr; min-height: auto; text-align: center; }
+      .hero-copy > p:not(.eyebrow) { margin-inline: auto; }
+      .hero-actions, .trust-list { justify-content: center; }
+      .hero-visual { width: min(590px, 100%); min-height: 610px; margin: 0 auto; }
+      .proof-grid { grid-template-columns: repeat(2, 1fr); }
+      .proof-item:nth-child(2) { border-right: 0; }
+      .proof-item:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .proof-item:nth-child(3) { padding-left: 0; }
+      .benefit-grid { grid-template-columns: 1fr 1fr; }
+      .benefit:first-child { grid-column: 1 / -1; }
+      .insight-grid, .pricing-card { grid-template-columns: 1fr; }
+      .feature-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .shell { width: min(calc(100% - 28px), var(--max)); }
+      .site-nav .button.small { display: none; }
+      .nav-inner { min-height: 64px; }
+      .hero { min-height: auto; padding-block: 60px 82px; }
+      .hero h1 { font-size: clamp(3rem, 15vw, 4.4rem); }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .hero-actions .button { width: 100%; }
+      .hero-visual { min-height: 500px; }
+      .phone { width: 53%; border-radius: 30px; padding: 6px; }
+      .phone img { border-radius: 24px; }
+      .phone.primary { right: 2%; }
+      .phone.secondary { left: 2%; }
+      .watch-chip { left: 0; top: 8%; width: 155px; padding: 14px; border-radius: 18px; }
+      .proof-item { padding: 24px 14px; }
+      .proof-item:first-child, .proof-item:nth-child(3) { padding-left: 0; }
+      .benefit-grid, .feature-grid { grid-template-columns: 1fr; }
+      .benefit:first-child { grid-column: auto; }
+      .journey-row { grid-template-columns: 1fr; min-height: 0; padding: 32px 22px; }
+      .journey-row:nth-child(even) .journey-copy { order: 1; }
+      .journey-row:nth-child(even) .screen-stage { order: 2; }
+      .screen-stage { min-height: 420px; }
+      .insight-visual { min-height: 430px; padding: 30px 10px; }
+      .insight-card { padding: 22px; }
+      .pricing-card { gap: 34px; padding: 34px 22px; }
+      .price-box .amount { font-size: 3.3rem; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
     }
   </style>
 </head>
 <body>
-
-<header>
-  <img class="icon" src="icons/new%20icon.png" alt="PokerTrack Pro app icon" />
-  <h1>Track every poker session from your pocket — and your wrist.</h1>
-  <p class="tagline">PokerTrack Pro is a native iPhone and Apple Watch app for serious live players. Log sessions, watch your bankroll grow, and see the stats that actually matter. No ads. Free to start.</p>
-  <a class="cta" href="#" id="appstore-link">Download on the App Store</a>
-  <span class="cta-note">Free to start · No ads · iPhone &amp; Apple Watch</span>
-</header>
-
-<main>
-
-  <!-- Why -->
-  <section class="block">
-    <h2>The tracker built by a player, not a spreadsheet</h2>
-    <p class="sub">Most of us track sessions in a messy spreadsheet we forget to update, or a note at the cashier that never goes anywhere. PokerTrack Pro fixes that with a fast, native app that does the math for you.</p>
-  </section>
-
-  <!-- Screenshots -->
-  <section class="block">
-    <h2>See it in action</h2>
-    <p class="sub">Dashboard, history, charts, and bankroll — all native SwiftUI, light and dark mode.</p>
-    <div class="shots">
-      <img src="screenshots/dashboard-dark.png" alt="PokerTrack Pro dashboard showing total profit, hourly rate and staking breakdown" loading="lazy" />
-      <img src="screenshots/02-history.png" alt="Session history list with results per venue and stakes" loading="lazy" />
-      <img src="screenshots/session-detail.png" alt="Detailed cash game session with buy-in, cash-out and duration" loading="lazy" />
-      <img src="screenshots/staking-breakdown.png" alt="Per-session staking breakdown with gross P/L and your share" loading="lazy" />
-      <img src="screenshots/07-new-session.png" alt="Starting a new live poker session" loading="lazy" />
-    </div>
-  </section>
-
-  <!-- Import & export report (new in 1.8) -->
-  <section class="block">
-    <h2>New: bring your history with you</h2>
-    <p class="sub">Coming from a spreadsheet or another tracker? Import your sessions from a .csv or .md file — columns are matched by name, so other apps' exports work too, not just ours. You see exactly what's in the file before anything is added, and sessions you already have are skipped, so importing twice never doubles your bankroll. Your export is now a full report as well: headline stats, breakdowns by venue, stakes and game, and a table for every month.</p>
-    <div class="shots">
-      <img src="screenshots/import-review.png" alt="Import review screen showing 16 sessions found in a CSV file with a preview of each date, venue, stakes and result before importing" loading="lazy" />
-      <img src="screenshots/import-complete.png" alt="Import complete screen confirming 16 sessions added and the new venue and stakes created" loading="lazy" />
-      <img src="screenshots/export-import.png" alt="Export and import screen with Markdown and CSV format options and an import from file button" loading="lazy" />
-    </div>
-  </section>
-
-  <!-- Ask Your Data (new in 1.6) -->
-  <section class="block">
-    <h2>Just ask your data</h2>
-    <p class="sub">Ask about your poker history in plain English and get an instant answer — every figure computed straight from your own sessions, with a tap-to-verify breakdown. Private and on-device.</p>
-    <div class="shots">
-      <img src="screenshots/ask-examples.png" alt="Ask Your Data example questions like how much have I made this year and which venue is most profitable" loading="lazy" />
-      <img src="screenshots/ask-answer.png" alt="Answer to how much did I make at the Bellagio this year with a based-on-sessions verify chip" loading="lazy" />
-      <img src="screenshots/ask-ranking.png" alt="Ask Your Data ranking the most profitable venues from real session data" loading="lazy" />
-    </div>
-  </section>
-
-  <!-- Equity Calculator (new in 1.5) -->
-  <section class="block">
-    <h2>Built-in equity calculator</h2>
-    <p class="sub">Know your odds instantly. Texas Hold'em and 4/5/6-card Pot-Limit Omaha — heads-up, multi-way, or against a hand range.</p>
-    <div class="shots">
-      <img src="screenshots/equity-headsup.png" alt="Poker equity calculator showing A-A vs K-K win, tie and lose percentages" loading="lazy" />
-      <img src="screenshots/equity-omaha.png" alt="5-card Omaha hand vs hand equity computed on a flop" loading="lazy" />
-      <img src="screenshots/equity-3way.png" alt="Three-way Hold'em equity for A-A vs K-K vs Q-Q" loading="lazy" />
-      <img src="screenshots/equity-range.png" alt="13 by 13 starting-hand range picker shown as 88+, AQs+, AJo+" loading="lazy" />
-    </div>
-  </section>
-
-  <!-- Features -->
-  <section class="block">
-    <h2>Everything a live grinder needs</h2>
-    <div class="grid">
-      <div class="card">
-        <h3>Live session timer</h3>
-        <p>Start a session, add rebuys, cash out. The timer keeps running even if you background or force-quit the app.</p>
-      </div>
-      <div class="card">
-        <h3>Apple Watch companion</h3>
-        <p>Glance at elapsed time, total invested, and current P/L from your wrist — and add rebuys without pulling out your phone.</p>
-      </div>
-      <div class="card">
-        <h3>Real stats that matter</h3>
-        <p>Hourly rate, win rate, streaks, downswings, and per-venue and per-stakes breakdowns with week/month/year filters.</p>
-      </div>
-      <div class="card">
-        <h3>Cash &amp; tournament modes</h3>
-        <p>Track cash games and MTTs side by side, with tournament ROI, ITM%, average and best finish.</p>
-      </div>
-      <div class="card">
-        <h3>Bankroll tracker</h3>
-        <p>An opt-in bankroll that auto-updates from your net session results, plus manual deposits and withdrawals.</p>
-      </div>
-      <div class="card">
-        <h3>Expenses &amp; notes</h3>
-        <p>Log food, tips, and transport per session for true net P/L, and add timestamped notes while you play.</p>
-      </div>
-      <div class="card">
-        <h3>Charts, import &amp; export</h3>
-        <p>Cumulative profit, per-session, by-venue and by-stakes charts. Import your history from a CSV, and export it as a spreadsheet or a readable Markdown report.</p>
-      </div>
-      <div class="card">
-        <h3>Private iCloud sync</h3>
-        <p>Your sessions sync across your own devices via CloudKit. No accounts, no servers, your data stays yours.</p>
-      </div>
-      <div class="card">
-        <h3>Multi-currency</h3>
-        <p>Track in any of 10 currencies including USD, EUR, GBP, ILS, CAD, AUD, JPY, and more.</p>
+  <nav class="site-nav" aria-label="Primary navigation">
+    <div class="shell nav-inner">
+      <a class="brand" href="#top" aria-label="PokerTrackPro home">
+        <img src="icons/app-icon-256.png" alt="" width="38" height="38">
+        <span>PokerTrackPro</span>
+      </a>
+      <div class="nav-links">
+        <a href="#how-it-works">How it works</a>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a class="button small app-store-link" href="https://apps.apple.com/us/app/pokertrackpro/id6763616866">Get the app</a>
       </div>
     </div>
-  </section>
+  </nav>
 
-  <!-- Pricing -->
-  <section class="block">
-    <h2>Free to start. Pro when you're ready.</h2>
-    <p class="sub">No ads, ever. The free tier is a fully usable tracker — upgrade only if you want the power features.</p>
-    <div class="price-wrap">
-      <div class="price">
-        <h3>Free</h3>
-        <div class="amount">$0</div>
-        <ul>
-          <li>Full live session tracking</li>
-          <li>Dashboard stats &amp; hourly rate</li>
-          <li>Cash &amp; tournament sessions</li>
-          <li>Charts &amp; equity calculator</li>
-          <li>Last 15 sessions of history</li>
+  <main id="top">
+    <header class="shell hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Poker session tracking, made native</p>
+        <h1>Your poker history, <span>without the spreadsheet.</span></h1>
+        <p>Track cash games and tournaments from your iPhone or Apple Watch. Log rebuys, expenses, notes, and results—then see the patterns in your own play.</p>
+        <div class="hero-actions">
+          <a class="button app-store-link" href="https://apps.apple.com/us/app/pokertrackpro/id6763616866">Download free</a>
+          <a class="button secondary" href="#how-it-works">See how it works</a>
+        </div>
+        <p class="price-note">Pro is free for 7 days, then $10/year in the US. Local App Store pricing applies.</p>
+        <ul class="trust-list">
           <li>No ads</li>
+          <li>No app account</li>
+          <li>Private iCloud sync</li>
         </ul>
       </div>
-      <div class="price pro">
-        <h3>Pro</h3>
-        <div class="amount">$10<span style="font-size:0.9rem;font-weight:400;color:#6e6e73;">/year</span></div>
-        <ul>
-          <li>Everything in Free</li>
-          <li>Unlimited session history</li>
-          <li>Ask Your Data (AI insights)</li>
-          <li>Bankroll &amp; staking tracker</li>
-          <li>CSV / Markdown import &amp; export</li>
-          <li>Apple Watch companion</li>
-          <li>7-day free trial</li>
-        </ul>
+
+      <div class="hero-visual">
+        <div class="watch-chip">
+          <strong>Your session, at a glance</strong>
+          <span>Timer, invested amount, P/L, and rebuys from Apple Watch.</span>
+        </div>
+        <div class="phone primary">
+          <img src="screenshots/dashboard-dark.png" alt="PokerTrackPro dashboard with profit, hourly rate, and session statistics" fetchpriority="high">
+        </div>
+        <div class="phone secondary">
+          <img src="screenshots/07-new-session.png" alt="Starting a live poker session in PokerTrackPro" fetchpriority="high">
+        </div>
+      </div>
+    </header>
+
+    <div class="proof-strip">
+      <div class="shell proof-grid">
+        <div class="proof-item"><strong>Cash + tournaments</strong><span>One history for both formats</span></div>
+        <div class="proof-item"><strong>iPhone + Watch</strong><span>Track without breaking focus</span></div>
+        <div class="proof-item"><strong>Private by design</strong><span>Your devices, your iCloud</span></div>
+        <div class="proof-item"><strong>No ads</strong><span>A clean utility, not a feed</span></div>
       </div>
     </div>
-  </section>
 
-  <!-- FAQ (great for long-tail Google search) -->
-  <section class="block">
-    <h2>Frequently asked questions</h2>
-    <details>
-      <summary>Is PokerTrack Pro free?</summary>
-      <p>Yes. The free tier includes full live session tracking, dashboard stats, and both cash and tournament sessions, with your last 15 sessions of history and no ads. Pro ($10/year, with a 7-day free trial) unlocks unlimited history, export, the bankroll tracker, staking tools, Ask Your Data, and the Apple Watch app.</p>
-    </details>
-    <details>
-      <summary>Does it work on Apple Watch?</summary>
-      <p>Yes. The Apple Watch companion lets you see elapsed time, total invested, and current profit/loss during a live session, and add rebuys directly from your wrist.</p>
-    </details>
-    <details>
-      <summary>Can I track tournaments as well as cash games?</summary>
-      <p>Absolutely. PokerTrack Pro has a dedicated tournament mode with add-ons, entries, finishing position, and prize won, plus tournament-specific stats like ROI, ITM%, and average finish.</p>
-    </details>
-    <details>
-      <summary>Is my data private?</summary>
-      <p>Yes. There are no user accounts and no external servers. Your sessions are stored on your device and synced privately across your own devices through Apple's iCloud (CloudKit).</p>
-    </details>
-    <details>
-      <summary>Can I export my session history?</summary>
-      <p>Pro users can export their full history to CSV (numeric columns, ready for Excel or Google Sheets) or as a Markdown report with headline stats, venue and stakes breakdowns and a table per month, and share it via the iOS share sheet. Import works the same way in reverse: point the app at a .csv or .md file and it reads it, matching columns by name so exports from other trackers work too.</p>
-    </details>
-    <details>
-      <summary>What devices and iOS version do I need?</summary>
-      <p>PokerTrack Pro is a native app for iPhone (iOS 17 or later) and Apple Watch (watchOS 10 or later).</p>
-    </details>
-  </section>
+    <section class="shell" aria-labelledby="why-title">
+      <div class="section-head">
+        <p class="eyebrow">Made for live players</p>
+        <h2 id="why-title">Keep the record. Skip the admin.</h2>
+        <p>PokerTrackPro turns the small details of every session into a clear, searchable history—without making you maintain another spreadsheet.</p>
+      </div>
+      <div class="benefit-grid">
+        <article class="benefit">
+          <span class="number">01</span>
+          <h3>Track while the session is happening.</h3>
+          <p>Start the timer, record rebuys and expenses, add notes, and cash out while the details are still fresh.</p>
+        </article>
+        <article class="benefit">
+          <span class="number">02</span>
+          <h3>See the full result.</h3>
+          <p>Review hourly rate, venue and stakes breakdowns, bankroll changes, expenses, and staking share.</p>
+        </article>
+        <article class="benefit">
+          <span class="number">03</span>
+          <h3>Keep it private.</h3>
+          <p>No separate account or external app server. Your data stays on your devices and syncs through iCloud.</p>
+        </article>
+      </div>
+    </section>
 
-</main>
+    <section id="how-it-works" class="shell" aria-labelledby="journey-title">
+      <div class="section-head center">
+        <p class="eyebrow">From buy-in to review</p>
+        <h2 id="journey-title">Three moments. One reliable record.</h2>
+      </div>
+      <div class="journey">
+        <article class="journey-row">
+          <div class="journey-copy">
+            <span class="journey-step">01 · Start</span>
+            <h3>Set the game in seconds.</h3>
+            <p>Choose cash or tournament, venue, stakes, and buy-in. You can also add past sessions manually when you need to catch up.</p>
+          </div>
+          <div class="screen-stage">
+            <img src="screenshots/07-new-session.png" alt="New session form for choosing a venue, game, stakes, and buy-in" loading="lazy">
+          </div>
+        </article>
 
-<footer>
-  &copy; 2026 River Labs. All rights reserved. &nbsp;·&nbsp;
-  <a href="privacy.html">Privacy Policy</a> &nbsp;·&nbsp;
-  <a href="support.html">Support</a> &nbsp;·&nbsp;
-  <a href="mailto:omertavo@gmail.com">Contact</a>
-</footer>
+        <article class="journey-row">
+          <div class="journey-copy">
+            <span class="journey-step">02 · Track</span>
+            <h3>Capture what changes at the table.</h3>
+            <p>Keep the live timer running, add rebuys and timestamped notes, and check invested amount or profit/loss from your wrist.</p>
+          </div>
+          <div class="screen-stage">
+            <img src="screenshots/session-detail.png" alt="PokerTrackPro session details with buy-in, cash-out, and session duration" loading="lazy">
+          </div>
+        </article>
 
-<script>
-  var APP_STORE_URL = "https://apps.apple.com/us/app/pokertrackpro/id6763616866";
-  document.getElementById("appstore-link").setAttribute("href", APP_STORE_URL);
-</script>
+        <article class="journey-row">
+          <div class="journey-copy">
+            <span class="journey-step">03 · Review</span>
+            <h3>Turn sessions into context.</h3>
+            <p>Filter your history by time, venue, or stakes. Review cumulative results, hourly rate, streaks, bankroll, and tournament statistics.</p>
+          </div>
+          <div class="screen-stage">
+            <img src="screenshots/dashboard-dark.png" alt="PokerTrackPro dashboard showing session performance over time" loading="lazy">
+          </div>
+        </article>
+      </div>
+    </section>
 
+    <section class="shell" aria-labelledby="import-title">
+      <article class="journey-row">
+        <div class="journey-copy">
+          <span class="journey-step">New in version 1.8</span>
+          <h2 id="import-title">Bring your history with you.</h2>
+          <p>Moving from a spreadsheet or another tracker? Import a CSV or Markdown file, review every session before it is added, and automatically skip sessions already in your history.</p>
+          <p>Your exports can also become readable reports with headline statistics and breakdowns by venue, stakes, game, and month.</p>
+        </div>
+        <div class="insight-visual">
+          <img src="screenshots/import-review.png" alt="Import review showing the sessions found in a CSV before they are added" loading="lazy">
+          <img src="screenshots/export-import.png" alt="PokerTrackPro export and import screen with CSV and Markdown options" loading="lazy">
+        </div>
+      </article>
+    </section>
+
+    <section class="insights" aria-labelledby="insights-title">
+      <div class="shell">
+        <div class="section-head">
+          <p class="eyebrow">Go beyond the session list</p>
+          <h2 id="insights-title">Ask your history. Check the answer.</h2>
+          <p>Use plain-English questions to explore your own session data, then tap through to the sessions behind the result. The analysis happens on your device.</p>
+        </div>
+        <div class="insight-grid">
+          <div class="insight-copy">
+            <article class="insight-card">
+              <h3>Ask naturally</h3>
+              <p>Try questions such as “Which venue has been most profitable this year?” or “How did I do at these stakes?”</p>
+            </article>
+            <article class="insight-card">
+              <h3>Verify the source</h3>
+              <p>Open the session breakdown behind an answer instead of trusting a black box.</p>
+            </article>
+            <article class="insight-card">
+              <h3>Run equity scenarios</h3>
+              <p>Calculate Hold’em or 4/5/6-card Omaha equity for heads-up, multi-way, and range scenarios.</p>
+            </article>
+          </div>
+          <div class="insight-visual">
+            <img src="screenshots/ask-answer.png" alt="Ask Your Data answer with a tap-to-verify session breakdown" loading="lazy">
+            <img src="screenshots/equity-omaha.png" alt="PokerTrackPro Omaha equity calculator" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="shell" aria-labelledby="features-title">
+      <div class="section-head center">
+        <p class="eyebrow">Everything stays connected</p>
+        <h2 id="features-title">A tracker with room to grow.</h2>
+        <p>Start with simple session logging. Add deeper analysis, bankroll management, goals, export, and staking detail when you need them.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card"><span class="glyph">01</span><h3>Cash and tournaments</h3><p>Format-specific fields for rebuys, add-ons, finish, prize, and cash-out.</p></article>
+        <article class="feature-card"><span class="glyph">02</span><h3>Apple Watch companion</h3><p>See the live timer, invested amount, P/L, stack, and session controls from your wrist.</p></article>
+        <article class="feature-card"><span class="glyph">03</span><h3>Bankroll and staking</h3><p>Track deposits, withdrawals, session impact, and your personal share of a result.</p></article>
+        <article class="feature-card"><span class="glyph">04</span><h3>Charts and goals</h3><p>Review cumulative profit, venue and stakes views, and monthly performance goals.</p></article>
+        <article class="feature-card"><span class="glyph">05</span><h3>Notes, photos, expenses</h3><p>Preserve the context that a final cash-out number cannot explain on its own.</p></article>
+        <article class="feature-card"><span class="glyph">06</span><h3>Import, export, and sync</h3><p>Move history through CSV or Markdown and keep your own devices current through private CloudKit sync.</p></article>
+      </div>
+    </section>
+
+    <section id="pricing" class="shell pricing-wrap" aria-labelledby="pricing-title">
+      <div class="pricing-card">
+        <div>
+          <p class="eyebrow">Straightforward pricing</p>
+          <h2 id="pricing-title">Try the full experience for a week.</h2>
+          <p class="lead">PokerTrackPro is free to download and has no ads. Start a 7-day Pro trial when you are ready to explore the complete toolkit.</p>
+        </div>
+        <div class="price-box">
+          <span class="trial">7 days free</span>
+          <div class="amount">$10 <span>/ year in the US</span></div>
+          <p>After the trial. Subscription pricing is shown before confirmation in the App Store.</p>
+          <a class="button app-store-link" href="https://apps.apple.com/us/app/pokertrackpro/id6763616866">Get PokerTrackPro</a>
+          <p class="price-footnote">Local App Store pricing applies outside the US.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell" aria-labelledby="faq-title">
+      <div class="section-head center">
+        <p class="eyebrow">The useful details</p>
+        <h2 id="faq-title">Frequently asked questions.</h2>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>Is PokerTrackPro free?</summary>
+          <p>The app is free to download and includes a 7-day trial of Pro. Pro is $10/year in the US after the trial; local App Store pricing applies in other storefronts.</p>
+        </details>
+        <details>
+          <summary>Does it work on Apple Watch?</summary>
+          <p>Yes. The companion app shows the live timer, invested amount, current profit/loss, and stack size. You can also use session controls and add rebuys from your wrist.</p>
+        </details>
+        <details>
+          <summary>Can I track tournaments as well as cash games?</summary>
+          <p>Yes. Tournament sessions support entries, add-ons, finishing position, and prize, along with tournament statistics. Cash sessions have their own relevant fields.</p>
+        </details>
+        <details>
+          <summary>Where is my data stored?</summary>
+          <p>Your sessions are stored on your device and can sync across your own devices using Apple’s iCloud and CloudKit. PokerTrackPro does not require an app account or use an external app server for your session data.</p>
+        </details>
+        <details>
+          <summary>Can I import or export my history?</summary>
+          <p>Yes. Import sessions from CSV or Markdown, review them before adding anything, and avoid duplicates automatically. Export can produce a CSV for spreadsheets or a Markdown report with headline statistics and breakdowns.</p>
+        </details>
+        <details>
+          <summary>What devices do I need?</summary>
+          <p>PokerTrackPro requires an iPhone running iOS 17 or later. The companion requires Apple Watch with watchOS 10 or later.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="shell final-cta" aria-labelledby="final-title">
+      <div class="final-panel">
+        <h2 id="final-title">Your next session deserves a better record.</h2>
+        <p>Download PokerTrackPro, log your next cash game or tournament, and keep the complete history on your own devices.</p>
+        <a class="button app-store-link" href="https://apps.apple.com/us/app/pokertrackpro/id6763616866">Download free on the App Store</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-inner">
+      <span>&copy; 2026 PokerTrackPro. Built by Omer Tavori.</span>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy</a>
+        <a href="support.html">Support</a>
+        <a href="mailto:omertavo@gmail.com">Contact</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
