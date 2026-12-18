@@ -9,6 +9,9 @@
   <meta name="keywords" content="poker tracker, poker session tracker, poker bankroll tracker, poker app iphone, apple watch poker, poker results tracker, tournament tracker, poker hourly rate">
   <link rel="canonical" href="https://tavori-s-org.github.io/PokerTrackerApp-site/">
   <meta name="theme-color" content="#090d0b">
+  <meta name="apple-itunes-app" content="app-id=6763616866">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="PokerTrackPro — Your poker history, without the spreadsheet">
@@ -31,6 +34,13 @@
     "name": "PokerTrackPro",
     "operatingSystem": "iOS 17 or later, watchOS 10 or later",
     "applicationCategory": "SportsApplication",
+    "url": "https://tavori-s-org.github.io/PokerTrackerApp-site/",
+    "image": "https://tavori-s-org.github.io/PokerTrackerApp-site/icons/app-icon-256.png",
+    "screenshot": [
+      "https://tavori-s-org.github.io/PokerTrackerApp-site/screenshots/dashboard-dark.png",
+      "https://tavori-s-org.github.io/PokerTrackerApp-site/screenshots/07-new-session.png",
+      "https://tavori-s-org.github.io/PokerTrackerApp-site/screenshots/session-detail.png"
+    ],
     "description": "A private iPhone and Apple Watch app for tracking live poker sessions, bankroll, and tournament results, with CSV and Markdown import and export.",
     "downloadUrl": "https://apps.apple.com/us/app/pokertrackpro/id6763616866",
     "offers": {
@@ -77,7 +87,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    img { display: block; max-width: 100%; }
+    img { display: block; max-width: 100%; height: auto; }
     a { color: inherit; }
     button, a { -webkit-tap-highlight-color: transparent; }
     :focus-visible { outline: 3px solid var(--green); outline-offset: 4px; }
@@ -449,7 +459,7 @@
         <a href="#how-it-works">How it works</a>
         <a href="#features">Features</a>
         <a href="#pricing">Pricing</a>
-        <a class="button small app-store-link" href="https://apps.apple.com/us/app/pokertrackpro/id6763616866">Get the app</a>
+        <a class="button small app-store-link" data-ct="nav" href="https://apps.apple.com/us/app/pokertrackpro/id6763616866">Get the app</a>
       </div>
     </div>
   </nav>
@@ -461,7 +471,7 @@
         <h1>Your poker history, <span>without the spreadsheet.</span></h1>
         <p>Track cash games and tournaments from your iPhone or Apple Watch. Log rebuys, expenses, notes, and results—then see the patterns in your own play.</p>
         <div class="hero-actions">
-          <a class="button app-store-link" href="https://apps.apple.com/us/app/pokertrackpro/id6763616866">Download free</a>
+          <a class="button app-store-link" data-ct="hero" href="https://apps.apple.com/us/app/pokertrackpro/id6763616866">Download free</a>
           <a class="button secondary" href="#how-it-works">See how it works</a>
         </div>
         <p class="price-note">Pro is free for 7 days, then $10/year in the US. Local App Store pricing applies.</p>
@@ -478,10 +488,10 @@
           <span>Timer, invested amount, P/L, and rebuys from Apple Watch.</span>
         </div>
         <div class="phone primary">
-          <img src="screenshots/dashboard-dark.png" alt="PokerTrackPro dashboard with profit, hourly rate, and session statistics" fetchpriority="high">
+          <img src="screenshots/web/dashboard-dark.webp" width="640" height="1391" alt="PokerTrackPro dashboard with profit, hourly rate, and session statistics" fetchpriority="high">
         </div>
         <div class="phone secondary">
-          <img src="screenshots/07-new-session.png" alt="Starting a live poker session in PokerTrackPro" fetchpriority="high">
+          <img src="screenshots/web/07-new-session.webp" width="640" height="1391" alt="Starting a live poker session in PokerTrackPro">
         </div>
       </div>
     </header>
@@ -533,7 +543,7 @@
             <p>Choose cash or tournament, venue, stakes, and buy-in. You can also add past sessions manually when you need to catch up.</p>
           </div>
           <div class="screen-stage">
-            <img src="screenshots/07-new-session.png" alt="New session form for choosing a venue, game, stakes, and buy-in" loading="lazy">
+            <img src="screenshots/web/07-new-session.webp" width="640" height="1391" alt="New session form for choosing a venue, game, stakes, and buy-in" loading="lazy">
           </div>
         </article>
 
@@ -544,7 +554,7 @@
             <p>Keep the live timer running, add rebuys and timestamped notes, and check invested amount or profit/loss from your wrist.</p>
           </div>
           <div class="screen-stage">
-            <img src="screenshots/session-detail.png" alt="PokerTrackPro session details with buy-in, cash-out, and session duration" loading="lazy">
+            <img src="screenshots/web/session-detail.webp" width="640" height="1391" alt="PokerTrackPro session details with buy-in, cash-out, and session duration" loading="lazy">
           </div>
         </article>
 
@@ -555,7 +565,7 @@
             <p>Filter your history by time, venue, or stakes. Review cumulative results, hourly rate, streaks, bankroll, and tournament statistics.</p>
           </div>
           <div class="screen-stage">
-            <img src="screenshots/dashboard-dark.png" alt="PokerTrackPro dashboard showing session performance over time" loading="lazy">
+            <img src="screenshots/web/dashboard-dark.webp" width="640" height="1391" alt="PokerTrackPro dashboard showing session performance over time" loading="lazy">
           </div>
         </article>
       </div>
@@ -570,8 +580,8 @@
           <p>Your exports can also become readable reports with headline statistics and breakdowns by venue, stakes, game, and month.</p>
         </div>
         <div class="insight-visual">
-          <img src="screenshots/import-review.png" alt="Import review showing the sessions found in a CSV before they are added" loading="lazy">
-          <img src="screenshots/export-import.png" alt="PokerTrackPro export and import screen with CSV and Markdown options" loading="lazy">
+          <img src="screenshots/web/import-review.webp" width="640" height="1385" alt="Import review showing the sessions found in a CSV before they are added" loading="lazy">
+          <img src="screenshots/web/export-import.webp" width="640" height="1385" alt="PokerTrackPro export and import screen with CSV and Markdown options" loading="lazy">
         </div>
       </article>
     </section>
@@ -599,8 +609,8 @@
             </article>
           </div>
           <div class="insight-visual">
-            <img src="screenshots/ask-answer.png" alt="Ask Your Data answer with a tap-to-verify session breakdown" loading="lazy">
-            <img src="screenshots/equity-omaha.png" alt="PokerTrackPro Omaha equity calculator" loading="lazy">
+            <img src="screenshots/web/ask-answer.webp" width="640" height="1385" alt="Ask Your Data answer with a tap-to-verify session breakdown" loading="lazy">
+            <img src="screenshots/web/equity-omaha.webp" width="640" height="1385" alt="PokerTrackPro Omaha equity calculator" loading="lazy">
           </div>
         </div>
       </div>
@@ -633,7 +643,7 @@
           <span class="trial">7 days free</span>
           <div class="amount">$10 <span>/ year in the US</span></div>
           <p>After the trial. Subscription pricing is shown before confirmation in the App Store.</p>
-          <a class="button app-store-link" href="https://apps.apple.com/us/app/pokertrackpro/id6763616866">Get PokerTrackPro</a>
+          <a class="button app-store-link" data-ct="pricing" href="https://apps.apple.com/us/app/pokertrackpro/id6763616866">Get PokerTrackPro</a>
           <p class="price-footnote">Local App Store pricing applies outside the US.</p>
         </div>
       </div>
@@ -676,7 +686,7 @@
       <div class="final-panel">
         <h2 id="final-title">Your next session deserves a better record.</h2>
         <p>Download PokerTrackPro, log your next cash game or tournament, and keep the complete history on your own devices.</p>
-        <a class="button app-store-link" href="https://apps.apple.com/us/app/pokertrackpro/id6763616866">Download free on the App Store</a>
+        <a class="button app-store-link" data-ct="final" href="https://apps.apple.com/us/app/pokertrackpro/id6763616866">Download free on the App Store</a>
       </div>
     </section>
   </main>
@@ -691,5 +701,25 @@
       </div>
     </div>
   </footer>
+  <script>
+    // App Store campaign attribution.
+    // Paste the provider token ("pt") from App Store Connect > App Analytics > Acquisition >
+    // Campaigns > Generate Campaign Link. While it is empty, the links stay unchanged.
+    // Share the site as ...?ref=reddit (or youtube, discord, ...) and downloads show up
+    // in App Store Connect as campaigns such as "reddit-hero".
+    (function () {
+      var PROVIDER_TOKEN = "";
+      if (!PROVIDER_TOKEN) return;
+      var ref = (new URLSearchParams(location.search).get("ref") || "site")
+        .toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 24) || "site";
+      document.querySelectorAll("a.app-store-link").forEach(function (a) {
+        var url = new URL(a.href);
+        url.searchParams.set("pt", PROVIDER_TOKEN);
+        url.searchParams.set("ct", ref + "-" + (a.dataset.ct || "link"));
+        url.searchParams.set("mt", "8");
+        a.href = url.toString();
+      });
+    })();
+  </script>
 </body>
 </html>
